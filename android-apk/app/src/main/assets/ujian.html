@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id" data-type="software">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <meta name="description" content="SPENSA EXAM: Aplikasi ujian siswa berbasis komputer SMP Negeri 1 Singaraja." />
+  <meta property="og:title" content="SPENSA EXAM: Ruang Ujian Siswa SMP Negeri 1 Singaraja" />
+  <meta property="og:description" content="Aplikasi ujian berbasis komputer bagi peserta didik SMP Negeri 1 Singaraja." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net https://apis.google.com https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://www.gstatic.com https://cdn.jsdelivr.net; frame-src https://*.firebasedatabase.app https://*.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>SPENSA EXAM: Ruang Ujian Siswa SMP Negeri 1 Singaraja</title>
+  <link rel="icon" type="image/png" href="logo-smpn1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/spensa-theme.css" />
+  <script src="js/spensa-ui.js"></script>
+</head>
+<body class="spensa-motif-bg" data-no-lang="true">
+  <!-- ANIMASI INTRO PEMBUKA SAAT PERTAMA KALI MEMBUKA APLIKASI UJIAN SISWA -->
+  <div id="spensaIntro" class="spensa-intro" role="presentation">
+    <svg class="spensa-intro-backdrop" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="introPlaneStu" x1="0" y1="0" x2="960" y2="720" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+          <stop offset="60%" stop-color="#bae6fd" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#fbfdff" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M-80 0 H580 L320 720 H-80 Z" fill="url(#introPlaneStu)" />
+      <path d="M1360 720 H740 L980 0 H1360 Z" fill="url(#introPlaneStu)" />
+      <line x1="180" y1="360" x2="460" y2="360" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="1" />
+      <line x1="820" y1="360" x2="1100" y2="360" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="1" />
+    </svg>
+    <div class="spensa-intro-inner">
+      <img src="logo-smpn1.png" alt="Logo SMP Negeri 1 Singaraja" width="116" height="116" class="spensa-intro-logo" />
+      <div class="spensa-intro-brand">SPENSA-EXAM</div>
+      <div class="spensa-intro-rule" aria-hidden="true"></div>
+      <div class="spensa-intro-school">SMP Negeri 1 Singaraja</div>
+    </div>
+  </div>
+
+  <!-- LOBI SISWA: 1. DATA DIRI -> 2. TOKEN UJIAN -> SELESAI -->
+  <div id="studentLobby" class="auth-page">
+    <!-- DISPLAY ARSITEKTURAL BIRU MUDA BERGERAK (ARCHITECTURAL SKY CIRCUIT & GLASS PLANES) -->
+    <svg class="spensa-kinetic-bg" viewBox="0 0 920 1080" preserveAspectRatio="xMinYMid slice" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="skySweepStu" x1="0" y1="80" x2="860" y2="260" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0284c7" stop-opacity="0.94" />
+          <stop offset="28%" stop-color="#0ea5e9" stop-opacity="0.76" />
+          <stop offset="58%" stop-color="#7dd3fc" stop-opacity="0.38" />
+          <stop offset="86%" stop-color="#dff1fe" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#f2f8fd" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="planeGlassStuA" x1="0" y1="80" x2="620" y2="640" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fafdff" stop-opacity="0.28" />
+          <stop offset="52%" stop-color="#7dd3fc" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#f2f8fd" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="planeGlassStuB" x1="40" y1="420" x2="680" y2="980" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3" />
+          <stop offset="56%" stop-color="#bae6fd" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#f2f8fd" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="sheenBeamStu" x1="80" y1="0" x2="540" y2="520" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fafdff" stop-opacity="0" />
+          <stop offset="50%" stop-color="#fafdff" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#fafdff" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="dotMaskGradStu" x1="140" y1="0" x2="760" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fafdff" stop-opacity="0.92" />
+          <stop offset="64%" stop-color="#fafdff" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#fafdff" stop-opacity="0" />
+        </linearGradient>
+        <pattern id="halftoneSkyStu" width="18" height="18" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="2" fill="#0284c7" fill-opacity="0.15" />
+          <circle cx="13" cy="13" r="1.25" fill="#0ea5e9" fill-opacity="0.11" />
+        </pattern>
+        <mask id="halftoneMaskStu">
+          <rect width="920" height="1080" fill="url(#dotMaskGradStu)" />
+        </mask>
+      </defs>
+
+      <path d="M0 0 H780 L610 1080 H0 Z" fill="url(#skySweepStu)" />
+      <polygon class="kinetic-plane-a" points="-60,140 470,-20 620,270 -60,480" fill="url(#planeGlassStuA)" />
+      <polygon class="kinetic-plane-b" points="-50,560 540,380 670,700 -50,900" fill="url(#planeGlassStuB)" />
+      <polygon class="kinetic-sheen" points="-40,260 520,60 590,190 -40,390" fill="url(#sheenBeamStu)" />
+      <rect x="132" y="0" width="680" height="1080" fill="url(#halftoneSkyStu)" mask="url(#halftoneMaskStu)" />
+
+      <g stroke="#fafdff" stroke-opacity="0.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-12 68 L74 154 L142 86 L236 180 L328 88" />
+        <path d="M-12 158 L54 224 L118 160 L198 240 L284 154" />
+        <path d="M42 -10 L116 64 L184 -4" />
+        <path d="M74 154 L74 282 L18 338" />
+        <path d="M-12 316 L86 414 L162 338 L244 420 L336 328" />
+        <path d="M14 442 L102 530 L170 462 L258 550" />
+        <path d="M-12 544 L78 634 L156 556 L238 638 L322 554" />
+        <path d="M78 634 L78 756 L20 814" />
+        <path d="M-12 720 L66 798 L142 722 L214 794 L304 704" />
+        <path d="M-12 844 L78 934 L152 860 L248 956" />
+        <path d="M78 934 L78 1030 L26 1082" />
+      </g>
+
+      <g stroke="#0284c7" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M236 180 L312 256 L428 256" />
+        <path d="M244 420 L318 494 L446 494" />
+        <path d="M238 638 L314 714 L432 714" />
+      </g>
+
+      <g stroke="#fafdff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path class="kinetic-pulse pulse-1" pathLength="100" d="M-12 68 L74 154 L142 86 L236 180 L328 88" />
+        <path class="kinetic-pulse pulse-2" pathLength="100" d="M-12 158 L54 224 L118 160 L198 240 L284 154" />
+        <path class="kinetic-pulse pulse-3" pathLength="100" d="M-12 316 L86 414 L162 338 L244 420 L336 328" />
+        <path class="kinetic-pulse pulse-4" pathLength="100" d="M-12 544 L78 634 L156 556 L238 638 L322 554" />
+        <path class="kinetic-pulse pulse-5" pathLength="100" d="M-12 720 L66 798 L142 722 L214 794 L304 704" />
+        <path class="kinetic-pulse pulse-6" pathLength="100" d="M-12 844 L78 934 L152 860 L248 956" />
+      </g>
+      <g stroke="#0284c7" stroke-opacity="0.65" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="kinetic-pulse pulse-7" pathLength="100" d="M244 420 L318 494 L446 494" />
+      </g>
+
+      <g>
+        <rect x="63" y="143" width="22" height="22" rx="3" transform="rotate(45 74 154)" stroke="#fafdff" stroke-opacity="0.65" stroke-width="1.4" />
+        <rect class="kinetic-node node-1" x="67" y="147" width="14" height="14" rx="2" transform="rotate(45 74 154)" fill="#fafdff" />
+
+        <rect x="131" y="75" width="22" height="22" rx="3" transform="rotate(45 142 86)" stroke="#fafdff" stroke-opacity="0.65" stroke-width="1.4" />
+        <rect class="kinetic-node node-2" x="135" y="79" width="14" height="14" rx="2" transform="rotate(45 142 86)" fill="#fafdff" />
+
+        <rect x="187" y="229" width="22" height="22" rx="3" transform="rotate(45 198 240)" stroke="#fafdff" stroke-opacity="0.6" stroke-width="1.4" />
+        <rect class="kinetic-node node-3" x="191" y="233" width="14" height="14" rx="2" transform="rotate(45 198 240)" fill="#fafdff" />
+
+        <rect x="75" y="403" width="22" height="22" rx="3" transform="rotate(45 86 414)" stroke="#fafdff" stroke-opacity="0.65" stroke-width="1.4" />
+        <rect class="kinetic-node node-4" x="79" y="407" width="14" height="14" rx="2" transform="rotate(45 86 414)" fill="#fafdff" />
+
+        <rect x="151" y="327" width="22" height="22" rx="3" transform="rotate(45 162 338)" stroke="#fafdff" stroke-opacity="0.6" stroke-width="1.4" />
+        <rect class="kinetic-node node-5" x="155" y="331" width="14" height="14" rx="2" transform="rotate(45 162 338)" fill="#fafdff" />
+
+        <rect x="67" y="623" width="22" height="22" rx="3" transform="rotate(45 78 634)" stroke="#fafdff" stroke-opacity="0.65" stroke-width="1.4" />
+        <rect class="kinetic-node node-6" x="71" y="627" width="14" height="14" rx="2" transform="rotate(45 78 634)" fill="#fafdff" />
+
+        <rect x="131" y="711" width="22" height="22" rx="3" transform="rotate(45 142 722)" stroke="#fafdff" stroke-opacity="0.6" stroke-width="1.4" />
+        <rect class="kinetic-node node-7" x="135" y="715" width="14" height="14" rx="2" transform="rotate(45 142 722)" fill="#fafdff" />
+
+        <rect x="67" y="923" width="22" height="22" rx="3" transform="rotate(45 78 934)" stroke="#fafdff" stroke-opacity="0.65" stroke-width="1.4" />
+        <rect class="kinetic-node node-8" x="71" y="927" width="14" height="14" rx="2" transform="rotate(45 78 934)" fill="#fafdff" />
+
+        <circle cx="328" cy="88" r="4" fill="#fafdff" fill-opacity="0.92" />
+        <circle cx="284" cy="154" r="4" fill="#fafdff" fill-opacity="0.88" />
+        <circle cx="336" cy="328" r="4" fill="#fafdff" fill-opacity="0.88" />
+        <circle cx="322" cy="554" r="4" fill="#fafdff" fill-opacity="0.88" />
+        <circle cx="304" cy="704" r="4" fill="#fafdff" fill-opacity="0.88" />
+        <circle cx="428" cy="256" r="3.5" fill="#0284c7" fill-opacity="0.45" />
+        <circle cx="446" cy="494" r="3.5" fill="#0284c7" fill-opacity="0.45" />
+        <circle cx="432" cy="714" r="3.5" fill="#0284c7" fill-opacity="0.45" />
+      </g>
+
+      <g fill="#fafdff" fill-opacity="0.72">
+        <rect class="kinetic-bar bar-1" x="36" y="988" width="4" height="22" rx="2" />
+        <rect class="kinetic-bar bar-2" x="46" y="980" width="4" height="30" rx="2" />
+        <rect class="kinetic-bar bar-3" x="56" y="984" width="4" height="26" rx="2" />
+        <rect class="kinetic-bar bar-4" x="66" y="974" width="4" height="36" rx="2" />
+        <rect class="kinetic-bar bar-5" x="76" y="982" width="4" height="28" rx="2" />
+        <rect class="kinetic-bar bar-6" x="86" y="990" width="4" height="20" rx="2" />
+      </g>
+    </svg>
+
+    <header class="auth-topbar">
+      <div class="lobby-topbar-actions">
+        <span id="lobbyNetBadge" class="badge badge-neutral">Menghubungkan…</span>
+        <div id="lobbyOrientSwitch" class="orient-switch" role="group" aria-label="Pilih Orientasi Layar HP">
+          <button type="button" id="btnOrientPortrait" class="orient-seg-btn active" data-orient="portrait" aria-pressed="true" title="Mode Portrait (Berdiri)">
+            <svg class="icon-orient" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>Portrait</span>
+          </button>
+          <button type="button" id="btnOrientLandscape" class="orient-seg-btn" data-orient="landscape" aria-pressed="false" title="Mode Landscape (Miring)">
+            <svg class="icon-orient" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="18" y1="12" x2="18.01" y2="12"/></svg>
+            <span>Landscape</span>
+          </button>
+        </div>
+        <button type="button" id="btnLobbyExit" class="btn btn-secondary btn-sm">Keluar Aplikasi</button>
+      </div>
+    </header>
+
+    <main class="cbt-split-stage">
+      <!-- SISI KIRI: IDENTITAS RESMI SPENSA EXAM SMPN 1 SINGARAJA -->
+      <section class="cbt-classic-left" aria-label="Identitas SPENSA EXAM" data-enter>
+        <div class="cbt-classic-crest-wrap">
+          <img src="logo-smpn1.png" alt="Logo SMP Negeri 1 Singaraja" width="132" height="132" class="cbt-classic-crest" id="lobbyLogoImg" />
+        </div>
+        <h1 class="cbt-brand-title">SPENSA EXAM</h1>
+        <p class="cbt-brand-subtitle">SMPN 1 SINGARAJA</p>
+        <div class="cbt-classic-rule" aria-hidden="true"></div>
+        <p class="cbt-classic-desc">
+          Ruang ujian berbasis komputer untuk peserta didik. Lengkapi identitas diri lalu masukkan token dari pengawas untuk mulai mengerjakan soal.
+        </p>
+        <p class="cbt-classic-online-note">Aplikasi ini bersifat online. Butuh koneksi Internet.</p>
+      </section>
+
+      <!-- SISI KANAN: STEP 1 DATA DIRI -> STEP 2 TOKEN UJIAN -> SELESAI -->
+      <section class="auth-box" aria-label="Formulir Masuk Ujian" data-enter>
+        <div id="lobbyStepper" class="cbt-stepper" aria-label="Langkah Masuk Ujian">
+          <div id="stepperPill1" class="cbt-step-pill is-active">
+            <span class="step-num">1</span>
+            <span>Data Diri</span>
+          </div>
+          <div id="stepperPill2" class="cbt-step-pill">
+            <span class="step-num">2</span>
+            <span>Token Ujian</span>
+          </div>
+        </div>
+
+        <div id="studentAlert" class="alert hidden" role="alert"></div>
+
+        <!-- LANGKAH 1: REGISTRASI NAMA, KELAS, NOMOR ABSEN -->
+        <div id="stepIdentity">
+          <div class="auth-heading">
+            <h2>Registrasi Peserta Ujian</h2>
+            <p>Isi data diri Anda dengan benar sebelum memasukkan token ujian.</p>
+          </div>
+
+          <form id="formIdentity" novalidate autocomplete="off">
+            <div class="form-group">
+              <label for="stuNama" class="form-label">Nama Lengkap</label>
+              <div class="input-icon-wrap">
+                <svg class="input-leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="stuNama" class="form-input" placeholder="Masukkan Nama Anda" maxlength="120" required />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="stuKelas" class="form-label">Kelas</label>
+                <div class="input-icon-wrap">
+                  <svg class="input-leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  <input type="text" id="stuKelas" class="form-input input-code-upper" list="studentKelasList" placeholder="Kelas" maxlength="30" required />
+                  <datalist id="studentKelasList"></datalist>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="stuAbsen" class="form-label">No Absen</label>
+                <div class="input-icon-wrap">
+                  <svg class="input-leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/></svg>
+                  <input type="number" id="stuAbsen" class="form-input" min="1" max="60" placeholder="No Absen" required />
+                </div>
+              </div>
+            </div>
+            <button type="submit" id="btnNextToToken" class="btn btn-primary btn-full">
+              <span class="btn-text">Masuk</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- LANGKAH 2: MASUKKAN TOKEN UJIAN -->
+        <div id="stepToken" class="hidden">
+          <div class="student-identity-chip" role="status">
+            <div>
+              <strong id="identityChipName" class="student-identity-chip-name">-</strong>
+              <span id="identityChipMeta" class="student-identity-chip-meta">-</span>
+            </div>
+            <button type="button" id="btnBackToIdentity" class="btn btn-secondary btn-sm">Ubah Data</button>
+          </div>
+
+          <div class="auth-heading">
+            <h2>Masukkan Token Ujian</h2>
+            <p>Ketik token yang diberikan oleh guru atau pengawas ujian.</p>
+          </div>
+          <div id="duplicateNoticeBox" class="alert alert-warning hidden stack-sm" role="alert">
+            <div id="duplicateNoticeText"></div>
+            <div class="row-wrap-sm">
+              <button type="button" id="btnConfirmResumeSession" class="btn btn-primary btn-sm">Lanjutkan Ujian Sebelumnya</button>
+              <button type="button" id="btnCancelDuplicateNotice" class="btn btn-secondary btn-sm">Ubah Data Diri</button>
+            </div>
+          </div>
+          <form id="formToken" novalidate autocomplete="off">
+            <div class="form-group">
+              <label for="inputToken" class="form-label">Token Ujian</label>
+              <div class="input-icon-wrap">
+                <svg class="input-leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="text" id="inputToken" class="form-input input-token-entry" placeholder="Masukkan token ujian" maxlength="40" autocomplete="off" required />
+              </div>
+            </div>
+            <div class="alert alert-info">
+              <span>Setelah masuk ke layar soal, kunci layar diaktifkan hingga ujian selesai dikumpulkan atau dibuka dengan Token Keluar Guru. Seluruh aktivitas keluar atau pindah layar tercatat oleh pengawas.</span>
+            </div>
+            <button type="submit" id="btnCheckToken" class="btn btn-primary btn-full">
+              <span class="spinner hidden" aria-hidden="true"></span>
+              <span class="btn-text">Mulai Ujian</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- LANGKAH 3: SELESAI UJIAN -->
+        <div id="stepDone" class="hidden pending-box">
+          <div class="pending-icon is-ok">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2>Ujian Selesai Dikumpulkan</h2>
+          <p id="doneSummaryText" class="section-subtitle">
+            Seluruh jawaban Anda berhasil dikirim ke server SPENSA EXAM.
+          </p>
+          <div id="doneStatsBox" class="account-summary"></div>
+          <div id="doneResultPanel" class="done-result-panel hidden" aria-live="polite"></div>
+          <div class="stack-sm">
+            <button type="button" id="btnExitApp" class="btn btn-danger btn-full">Keluar Aplikasi CBT</button>
+            <button type="button" id="btnNewToken" class="btn btn-secondary btn-full">Ikuti Ujian Lainnya</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="auth-footer"><p>SMP Negeri 1 Singaraja</p></footer>
+  </div>
+
+  <!-- LAYAR UJIAN NATIVE (TERKUNCI PENUH SAMPAI SELESAI, TANPA LAYAR AUTO) -->
+  <div id="examWorkspace" class="hidden">
+    <header class="exam-topbar sticky-topbar">
+      <div class="exam-topbar-left">
+        <img src="logo-smpn1.png" alt="Logo SMP Negeri 1 Singaraja" width="36" height="36" id="examTopbarLogo" />
+        <div class="exam-topbar-meta">
+          <div id="examTitleBar" class="exam-brand-title">SPENSA EXAM</div>
+          <div id="examStudentBar" class="exam-topbar-student">-</div>
+        </div>
+      </div>
+
+      <div class="exam-topbar-right">
+        <span id="examNetStatus" class="badge badge-neutral">Menghubungkan…</span>
+        <span id="examViolationBadge" class="badge badge-success">Pelanggaran: 0/3</span>
+        <span id="examTimer" class="exam-timer-pill">00:00</span>
+        <button type="button" id="btnOpenForceExitModal" class="btn btn-banner-outline btn-sm" title="Keluar paksa menggunakan Token Keluar Guru">Keluar Paksa</button>
+        <button type="button" id="btnToggleMobileNav" class="btn btn-banner-light btn-sm mobile-nav-toggle">Pindah Soal</button>
+      </div>
+    </header>
+
+    <div id="examUnlockToast" class="exam-unlock-toast hidden" role="status" aria-live="polite"></div>
+    <div id="androidPinBanner" class="exam-lag-banner is-lagging hidden" role="alert">
+      <span>Mode Sematkan Layar (Screen Pinning) belum aktif. Tekan “Sematkan / Izinkan” untuk melanjutkan ujian.</span>
+      <button type="button" id="btnRequestAndroidPin" class="btn btn-banner-light btn-sm">Aktifkan Sematkan Layar</button>
+    </div>
+    <div id="examLagBanner" class="exam-lag-banner hidden" role="status" aria-live="polite">
+      <span class="exam-lag-dot" aria-hidden="true"></span>
+      <span id="examLagBannerText">Koneksi internet sedang lambat atau terputus. Jawaban Anda tetap aman tersimpan di perangkat.</span>
+    </div>
+    <div id="cbtNavBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <div class="cbt-workspace">
+      <main class="cbt-question-pane" aria-label="Area Soal Ujian">
+        <div class="cbt-q-header">
+          <div class="cbt-q-number">
+            <span id="qNumberHeading">Soal No. 1 dari 1</span>
+            <span id="qTypeBadge" class="badge badge-brand">Pilihan Ganda</span>
+          </div>
+          <span id="qSaveState" class="badge badge-neutral">Tersimpan otomatis</span>
+        </div>
+
+        <div class="cbt-q-body">
+          <div id="qTypeInstruction" class="cbt-type-instruction hidden"></div>
+          <div id="qWacanaBox" class="cbt-wacana-box hidden"></div>
+          <div id="qMediaBox" class="cbt-media-wrap hidden"></div>
+          <div id="qTextDisplay" class="cbt-q-text">Memuat soal…</div>
+          <div id="qAnswerArea"></div>
+        </div>
+
+        <div class="cbt-q-footer">
+          <button type="button" id="btnPrevQ" class="btn btn-secondary cbt-footer-btn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Sebelumnya</span>
+          </button>
+          <div class="cbt-q-footer-center">
+            <button type="button" id="btnOpenQuestionJump" class="btn btn-brand-outline cbt-footer-btn" title="Pilih langsung nomor soal">
+              <span id="btnOpenQuestionJumpLabel">Pindah Soal (1/1)</span>
+            </button>
+            <button type="button" id="btnFlagQ" class="btn btn-secondary cbt-footer-btn">Ragu-ragu</button>
+          </div>
+          <button type="button" id="btnNextQ" class="btn btn-primary cbt-footer-btn">
+            <span id="btnNextQLabel">Lanjut</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </main>
+
+      <aside id="cbtNavPane" class="cbt-nav-pane" aria-label="Navigasi Nomor Soal">
+        <div class="cbt-nav-header">
+          <div class="row-wrap-sm">
+            <h2>Pindah Nomor Soal</h2>
+            <span id="navProgressBadge" class="badge badge-brand">0 / 0</span>
+          </div>
+          <button type="button" id="btnCloseMobileNav" class="modal-close-btn mobile-nav-close" aria-label="Tutup daftar soal">✕</button>
+        </div>
+        <div id="navFilterTabs" class="cbt-nav-filters" role="tablist" aria-label="Filter status soal">
+          <button type="button" class="cbt-nav-filter-btn is-active" data-nav-filter="all">Semua</button>
+          <button type="button" class="cbt-nav-filter-btn" data-nav-filter="unanswered">Belum</button>
+          <button type="button" class="cbt-nav-filter-btn" data-nav-filter="flagged">Ragu</button>
+          <button type="button" class="cbt-nav-filter-btn" data-nav-filter="answered">Dijawab</button>
+        </div>
+        <div class="cbt-nav-body">
+          <div id="cbtNumberGrid" class="cbt-number-grid"></div>
+          <div class="cbt-nav-legend">
+            <div class="legend-item"><span class="legend-dot is-current"></span><span>Sedang dibuka</span></div>
+            <div class="legend-item"><span class="legend-dot is-answered"></span><span>Sudah dijawab</span></div>
+            <div class="legend-item"><span class="legend-dot is-flagged"></span><span>Ragu-ragu</span></div>
+            <div class="legend-item"><span class="legend-dot"></span><span>Belum dijawab</span></div>
+          </div>
+        </div>
+        <div class="cbt-nav-footer">
+          <button type="button" id="btnOpenSubmitModal" class="btn btn-primary btn-full">Kumpulkan Ujian</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI KUMPUL -->
+  <div id="modalConfirmSubmit" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2>Konfirmasi Kumpulkan Ujian</h2>
+        <button type="button" id="btnCloseSubmitModal" class="modal-close-btn" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="section-subtitle">Periksa ringkasan jawaban Anda sebelum mengumpulkan:</p>
+        <div id="submitSummaryStats" class="account-summary"></div>
+        <div id="submitOfflineWarn" class="alert alert-warning hidden">
+          Koneksi internet terputus. Sambungkan internet agar jawaban terkirim ke server.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btnCancelSubmit" class="btn btn-secondary btn-sm">Periksa Lagi</button>
+        <button type="button" id="btnConfirmSubmit" class="btn btn-primary btn-sm">
+          <span class="spinner hidden" aria-hidden="true"></span>
+          <span class="btn-text">Ya, Kumpulkan Sekarang</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KELUAR PAKSA DENGAN TOKEN GURU -->
+  <div id="modalForceExit" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2>Keluar Paksa (Token Guru)</h2>
+        <button type="button" id="btnCloseForceExitModal" class="modal-close-btn" aria-label="Tutup">✕</button>
+      </div>
+      <form id="formForceExit" novalidate autocomplete="off">
+        <div class="modal-body">
+          <p class="section-subtitle">
+            Masukkan <strong>Token Keluar Guru</strong> yang diatur pada jadwal ujian ini untuk menghentikan dan keluar dari aplikasi. Jawaban Anda yang sudah terisi tetap tersimpan.
+          </p>
+          <div class="form-group" style="margin-top:12px;margin-bottom:0;">
+            <label for="inputForceExitCode" class="form-label">Token Keluar Guru</label>
+            <input type="password" id="inputForceExitCode" class="form-input" placeholder="Masukkan token keluar guru" maxlength="30" autocomplete="off" required />
+            <div id="forceExitErr" class="field-error hidden"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelForceExit" class="btn btn-secondary btn-sm">Batal</button>
+          <button type="submit" id="btnConfirmForceExit" class="btn btn-danger btn-sm">
+            <span class="spinner hidden" aria-hidden="true"></span>
+            <span class="btn-text">Verifikasi &amp; Keluar</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- OVERLAY KUNCI ANTI-CURANG -->
+  <div id="examLockOverlay" class="exam-lock-overlay hidden" role="alertdialog" aria-modal="true">
+    <div class="exam-lock-box">
+      <div class="pending-icon is-rejected">
+        <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h2 class="text-danger" style="margin-bottom:8px;">Layar Ujian Terkunci</h2>
+      <p id="lockReasonText" style="margin-bottom:12px;">
+        Sistem mendeteksi percobaan keluar atau perpindahan aplikasi, atau pengawas mengunci layar Anda.
+      </p>
+      <p class="section-subtitle" style="margin-bottom:16px;">
+        Laporkan kepada pengawas ujian. Jawaban Anda tetap aman tersimpan, dan layar otomatis terbuka begitu pengawas menekan “Buka Kunci” di Dashboard Guru.
+      </p>
+      <div id="lockStatusFeedback" class="alert hidden" role="status"></div>
+      <div class="stack-sm">
+        <button type="button" id="btnRefreshLockStatus" class="btn btn-primary btn-full">Periksa Status Buka Kunci</button>
+        <button type="button" id="btnViolationExitApp" class="btn btn-danger btn-full">Keluar Aplikasi</button>
+        <div id="proctorExitWrap" class="hidden">
+          <button type="button" id="btnProctorExitApp" class="btn btn-danger btn-full">Keluar Aplikasi (Izin Pengawas)</button>
+        </div>
+        <button type="button" id="btnToggleProctorCode" class="btn btn-ghost btn-sm">Keluar Paksa / Verifikasi Token Guru</button>
+      </div>
+      <form id="proctorCodeForm" class="proctor-code-box hidden" novalidate autocomplete="off">
+        <label for="inputProctorCode" class="form-label">Token Keluar Guru</label>
+        <div class="row-wrap-sm">
+          <input type="password" id="inputProctorCode" class="form-input" placeholder="Masukkan token keluar guru" maxlength="30" autocomplete="off" />
+          <button type="submit" id="btnVerifyProctorCode" class="btn btn-danger btn-sm">Verifikasi</button>
+        </div>
+        <div id="proctorCodeErr" class="field-error hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GERBANG KUNCI LAYAR ANDROID -->
+  <div id="androidKioskGateOverlay" class="exam-lock-overlay hidden" role="alertdialog" aria-modal="true">
+    <div class="exam-lock-box" style="text-align:left;max-width:520px;">
+      <h2 style="margin-bottom:8px;">Aktifkan Kunci Layar Ujian</h2>
+      <p id="kioskGateDesc" class="section-subtitle" style="margin-bottom:12px;">
+        Untuk mencegah keluar layar tidak sengaja di HP, ketuk tombol di bawah lalu pilih <strong>Sematkan / Mengerti / Ya</strong> pada dialog sistem Android. Melepas kunci layar selama ujian akan membunyikan alarm peringatan dan tercatat di log pengawas.
+      </p>
+      <div id="kioskGateHelpBox" class="alert alert-warning hidden stack-sm">
+        <strong>Dialog sematan layar tidak muncul?</strong>
+        <span>Aktifkan fitur <em>Sematkan aplikasi / App Pinning</em> terlebih dahulu di Setelan HP (Xiaomi/HyperOS: Setelan, Sidik jari &amp; keamanan, Privasi, Sematkan layar; Samsung: Keamanan &amp; privasi, Setelan keamanan lainnya, Sematkan aplikasi; Oppo/Vivo: Keamanan, Penyematan layar).</span>
+      </div>
+      <div class="stack-sm">
+        <button type="button" id="btnGateActivatePin" class="btn btn-primary btn-full">Aktifkan Kunci Layar (Sematkan)</button>
+        <button type="button" id="btnGateOpenOverlayPerm" class="btn btn-secondary btn-full hidden">Aktifkan Izin Tarik Layar Otomatis (Opsional)</button>
+        <button type="button" id="btnGateOpenSecuritySettings" class="btn btn-secondary btn-full hidden">Buka Setelan Keamanan HP</button>
+        <button type="button" id="btnGateContinueStrict" class="btn btn-ghost btn-sm hidden">HP tidak mendukung sematan: Lanjut Mode Deteksi Ketat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY WAJIB LAYAR PENUH (KHUSUS BROWSER WEB) -->
+  <div id="webFullscreenOverlay" class="exam-lock-overlay hidden" role="alertdialog" aria-modal="true">
+    <div class="exam-lock-box">
+      <h2 style="margin-bottom:8px;">Mode Layar Penuh Diperlukan</h2>
+      <p class="section-subtitle" style="margin-bottom:16px;">
+        Anda keluar dari mode layar penuh saat ujian berlangsung. Kejadian ini tercatat pada log pengawas. Klik tombol di bawah untuk kembali ke layar penuh.
+      </p>
+      <button type="button" id="btnReenterFullscreen" class="btn btn-primary btn-full">Masuk Layar Penuh Kembali</button>
+    </div>
+  </div>
+
+  <div id="imgLightbox" class="img-lightbox hidden" role="dialog" aria-modal="true">
+    <img id="imgLightboxEl" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="800" height="600" alt="Perbesar gambar soal" />
+  </div>
+  <script type="module" src="js/ujian.js"></script>
+</body>
+</html>
